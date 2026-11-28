@@ -1,5 +1,6 @@
 import { createPlayerBoard, attachLogToggle } from '../../shared/player-board.js';
 import { createGamesHistory, pickLeader } from '../../shared/games-history.js';
+import { ICONS } from '../../shared/icons.js';
 
 const MARKUP = `
 <div class="wrap">
@@ -7,11 +8,11 @@ const MARKUP = `
   <div class="brand">
     <h1>Mölkky<span class="dot">.</span></h1>
     <div class="header-actions" id="headerActions">
-      <button class="icon-btn-sm" id="gamesHistoryBtn" title="Historique des parties">🕓</button>
+      <button class="icon-btn-sm" id="gamesHistoryBtn" title="Historique des parties">${ICONS.history}</button>
       <button class="icon-btn-sm hidden" id="placementBtn" title="Placement de départ des quilles">📐</button>
-      <button class="icon-btn-sm hidden" id="undoBtn" title="Annuler le dernier lancer">↩︎</button>
-      <button class="icon-btn-sm hidden" id="rematchBtn" title="Remettre les scores à zéro">🔄</button>
-      <button class="icon-btn-sm hidden danger" id="newGameBtn" title="Tout réinitialiser">🆕</button>
+      <button class="icon-btn-sm hidden" id="undoBtn" title="Annuler le dernier lancer">${ICONS.undo}</button>
+      <button class="icon-btn-sm hidden" id="rematchBtn" title="Remettre les scores à zéro">${ICONS.refresh}</button>
+      <button class="icon-btn-sm hidden danger" id="newGameBtn" title="Tout réinitialiser">${ICONS.trash}</button>
     </div>
   </div>
 

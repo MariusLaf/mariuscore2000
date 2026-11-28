@@ -1,16 +1,17 @@
 import { attachLogToggle } from '../../shared/player-board.js';
 import { createGamesHistory, pickLeader } from '../../shared/games-history.js';
+import { ICONS } from '../../shared/icons.js';
 
 const MARKUP = `
 <div class="wrap">
   <div class="brand">
     <h1>Jass<span class="dot">.</span></h1>
     <div class="header-actions">
-      <button class="icon-btn-sm" id="infoBtn" title="La convention du Z">ℹ️</button>
-      <button class="icon-btn-sm" id="gamesHistoryBtn" title="Historique des parties">🕓</button>
-      <button class="icon-btn-sm" id="undoBtn" title="Annuler la dernière action">↩︎</button>
-      <button class="icon-btn-sm" id="resetScoresBtn" title="Remettre les scores à zéro">🔄</button>
-      <button class="icon-btn-sm danger" id="resetAllBtn" title="Tout réinitialiser">🆕</button>
+      <button class="icon-btn-sm" id="infoBtn" title="La convention du Z">${ICONS.info}</button>
+      <button class="icon-btn-sm" id="gamesHistoryBtn" title="Historique des parties">${ICONS.history}</button>
+      <button class="icon-btn-sm" id="undoBtn" title="Annuler la dernière action">${ICONS.undo}</button>
+      <button class="icon-btn-sm" id="resetScoresBtn" title="Remettre les scores à zéro">${ICONS.refresh}</button>
+      <button class="icon-btn-sm danger" id="resetAllBtn" title="Tout réinitialiser">${ICONS.trash}</button>
     </div>
   </div>
 

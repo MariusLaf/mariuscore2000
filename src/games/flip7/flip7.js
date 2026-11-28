@@ -1,5 +1,6 @@
 import { createPlayerBoard, attachLogToggle } from '../../shared/player-board.js';
 import { createGamesHistory, pickLeader } from '../../shared/games-history.js';
+import { ICONS } from '../../shared/icons.js';
 
 const TARGET = 200;
 const FLIP7_BONUS = 15;
@@ -10,12 +11,12 @@ const MARKUP = `
     <h1>Flip 7<span class="dot">.</span></h1>
     <div class="header-actions">
       <span class="round-chip" id="roundChip">Manche 1</span>
-      <button class="icon-btn-sm" id="rankBtn" title="Classement">🏆</button>
-      <button class="icon-btn-sm" id="gamesHistoryBtn" title="Historique des parties">🕓</button>
-      <button class="icon-btn-sm" id="rulesBtn" title="Règles du compteur">ℹ️</button>
-      <button class="icon-btn-sm" id="undoBtn" title="Annuler la dernière manche">↩︎</button>
-      <button class="icon-btn-sm" id="resetBtn" title="Remettre les scores à zéro">🔄</button>
-      <button class="icon-btn-sm danger" id="resetAllBtn" title="Tout réinitialiser">🆕</button>
+      <button class="icon-btn-sm" id="rankBtn" title="Classement">${ICONS.trophy}</button>
+      <button class="icon-btn-sm" id="gamesHistoryBtn" title="Historique des parties">${ICONS.history}</button>
+      <button class="icon-btn-sm" id="rulesBtn" title="Règles du compteur">${ICONS.info}</button>
+      <button class="icon-btn-sm" id="undoBtn" title="Annuler la dernière manche">${ICONS.undo}</button>
+      <button class="icon-btn-sm" id="resetBtn" title="Remettre les scores à zéro">${ICONS.refresh}</button>
+      <button class="icon-btn-sm danger" id="resetAllBtn" title="Tout réinitialiser">${ICONS.trash}</button>
     </div>
   </div>
 
