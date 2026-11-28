@@ -7,8 +7,9 @@
 const SVG_ATTRS = 'viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
 
 export const ICONS = {
-  // Classement
-  trophy: `<svg ${SVG_ATTRS}><path d="M6 4h12v4a6 6 0 0 1-12 0V4Z"/><path d="M12 14v4"/><path d="M9 18h6"/></svg>`,
+  // Classement — barres façon podium : tout en traits droits, pas de courbe
+  // fine qui devienne floue à 18px (contrairement à une coupe de trophée).
+  trophy: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none" aria-hidden="true"><rect x="4" y="13" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="11" rx="1"/><rect x="16" y="15" width="4" height="5" rx="1"/></svg>`,
 
   // Historique des parties
   history: `<svg ${SVG_ATTRS}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`,
