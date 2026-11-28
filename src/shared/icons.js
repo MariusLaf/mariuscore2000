@@ -8,7 +8,7 @@ const SVG_ATTRS = 'viewBox="0 0 24 24" width="18" height="18" fill="none" stroke
 
 export const ICONS = {
   // Classement
-  trophy: `<svg ${SVG_ATTRS}><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4.5A2.5 2.5 0 0 0 7 9"/><path d="M17 5h2.5A2.5 2.5 0 0 1 17 9"/><path d="M12 12v4"/><path d="M10 16h4l1 4H9l1-4Z"/></svg>`,
+  trophy: `<svg ${SVG_ATTRS}><path d="M6 4h12v4a6 6 0 0 1-12 0V4Z"/><path d="M12 14v4"/><path d="M9 18h6"/></svg>`,
 
   // Historique des parties
   history: `<svg ${SVG_ATTRS}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`,
