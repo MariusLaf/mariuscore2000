@@ -7,9 +7,11 @@
 const SVG_ATTRS = 'viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
 
 export const ICONS = {
-  // Classement — barres façon podium : tout en traits droits, pas de courbe
-  // fine qui devienne floue à 18px (contrairement à une coupe de trophée).
-  trophy: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none" aria-hidden="true"><rect x="4" y="13" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="11" rx="1"/><rect x="16" y="15" width="4" height="5" rx="1"/></svg>`,
+  // Classement — silhouette de trophée PLEINE plutôt que tracée au trait :
+  // un trait fin sur une courbe a deux bords (intérieur/extérieur) qui se
+  // confondent et donnent un flou à 18-20px ; une forme pleine n'a qu'un
+  // seul bord à lisser et reste nette à la même taille.
+  trophy: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="none" aria-hidden="true"><path d="M5 4h14v3c0 4.5-3.5 7-7 7s-7-2.5-7-7V4Z"/><rect x="11" y="14" width="2" height="3"/><rect x="8" y="17" width="8" height="2" rx="1"/></svg>`,
 
   // Historique des parties
   history: `<svg ${SVG_ATTRS}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`,
