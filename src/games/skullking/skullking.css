@@ -1,0 +1,179 @@
+@import '../../shared/game-ui.css';
+
+/* Palette inspirée de la boîte Skull King : fond brun/noir, parchemin, or et rouge pirate */
+.game-skullking{
+  --ink:#f3e9d2;
+  --ink-soft:rgba(243,233,210,0.62);
+  --bg-top:#2b1810;
+  --bg-bottom:#140b08;
+  --surface:#3a2418;
+  --surface-2:#4a2f1e;
+  --line: rgba(243,233,210,0.16);
+  --gold:#d4af37;
+  --red:#b5261f;
+  --teal:#2f7d6e;
+  color-scheme: dark;
+
+  /* shared game-ui.css tokens */
+  --ui-surface: var(--surface);
+  --ui-surface-2: var(--surface-2);
+  --ui-modal-bg: var(--surface);
+  --ui-line: var(--line);
+  --ui-ink: var(--ink);
+  --ui-ink-soft: var(--ink-soft);
+  --ui-accent: var(--gold);
+  --ui-active-bg: var(--red);
+  --ui-active-border: var(--red);
+  --ui-active-ink: #fff;
+  --ui-drag-border: var(--gold);
+  --ui-heading-color: var(--gold);
+  --ui-score-font: 'Inter', sans-serif;
+  --ui-score-weight: 800;
+  --ui-score-size: 1.25rem;
+  --ui-chip-min-width: 92px;
+  --ui-shadow: rgba(0,0,0,0.5);
+  --ui-danger: #e05c53;
+  --ui-danger-border: rgba(224,92,83,0.4);
+  --ui-success: #6fae8a;
+
+  display: block;
+  min-height: 100%;
+  margin:0;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.game-skullking *{box-sizing:border-box;}
+
+.game-skullking .wrap{ max-width: 560px; margin: 0 auto; padding-bottom: 40px; }
+
+.game-skullking .brand h1{ font-family:'Pirata One', cursive; font-weight:400; letter-spacing: 0.02em; color: var(--gold); }
+.game-skullking .brand h1 .dot{ color: var(--red); }
+
+.game-skullking .scoreboard .chip{
+  flex: 1 1 var(--ui-chip-min-width);
+  touch-action: manipulation;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.game-skullking .chip-add{ background: rgba(243,233,210,0.05); border-style: dashed; box-shadow: none; }
+
+.game-skullking .round-chip{ font-size: 0.78rem; font-weight: 700; white-space: nowrap; padding: 0 4px; color: var(--ink-soft); }
+
+.game-skullking .winner-banner{
+  background: var(--surface); color: var(--gold); border: 1px solid var(--line);
+  border-radius: 16px; padding: 14px 16px;
+  font-family:'Pirata One', cursive; font-size: 1.15rem;
+  margin: 0 4px 16px;
+}
+
+.game-skullking .empty{ text-align:center; color: var(--ink-soft); padding:24px 0; }
+.game-skullking .round-title{ text-align:center; font-size:.8rem; font-weight:600; margin:8px 0 12px; color:var(--ink-soft); }
+
+/* bouton de saisie dans la tuile joueur */
+.game-skullking .chip-entry{
+  margin-top:6px; width:100%; min-height:34px; border-radius:10px;
+  border:2px dashed var(--line); background:transparent; color:var(--ink-soft);
+  font-family:'Inter', sans-serif; font-weight:700; font-size:.85rem; cursor:pointer;
+}
+.game-skullking .chip-entry.has-entry{ border-style:solid; }
+.game-skullking .chip-entry.is-hit{ border-color: var(--teal); background: var(--teal); color:#fff; }
+.game-skullking .chip-entry.is-miss{ border-color: var(--red); background: var(--red); color:#fff; }
+
+.game-skullking .main-actions{ display:flex; gap:10px; margin-bottom:18px; }
+.game-skullking .btn{
+  flex:1; border:1px solid var(--line); border-radius:14px; padding:14px 8px;
+  font-family:'Inter', sans-serif; font-weight:700; font-size:1rem; cursor:pointer;
+}
+.game-skullking .btn:active{ transform: scale(.98); }
+.game-skullking .btn-validate{ background: var(--red); color: #fff; border-color: var(--red); }
+
+.game-skullking .hidden{ display:none !important; }
+
+/* ---- Modales ---- */
+.game-skullking .modal-overlay{
+  position: fixed; inset: 0; background: rgba(10,6,4,0.7);
+  display:flex; align-items:center; justify-content:center; z-index: 100; padding: 20px;
+}
+.game-skullking .modal-card, .game-skullking .modal-box{
+  width: 100%; max-width: 360px; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px; padding: 22px;
+}
+.game-skullking .modal-card{ text-align:center; }
+.game-skullking .modal-title{ font-family:'Pirata One', cursive; font-size:1.25rem; color: var(--gold); margin:0 0 10px; }
+.game-skullking .modal-message{ margin:0 0 18px; font-size:.88rem; line-height:1.55; text-align:left; color: var(--ink-soft); }
+.game-skullking .modal-box p{ margin:0 0 18px; font-size:.95rem; line-height:1.5; color: var(--ink-soft); }
+.game-skullking .modal-ok{
+  width:100%; border:1px solid var(--line); border-radius:12px; padding:12px 8px;
+  font-family:'Inter', sans-serif; font-weight:700; font-size:.95rem; cursor:pointer;
+  background: var(--gold); color: #2b1810;
+}
+.game-skullking .modal-actions{ display:flex; gap:10px; }
+.game-skullking .modal-actions button{
+  flex:1; border:1px solid var(--line); border-radius:12px; padding:12px 8px;
+  font-family:'Inter', sans-serif; font-weight:600; font-size:.9rem; cursor:pointer;
+}
+.game-skullking .modal-cancel{ background: var(--surface-2); color: var(--ink); }
+.game-skullking .modal-confirm{ background: var(--red); color:#fff; border-color: var(--red); }
+
+/* ---- Feuille de saisie de la manche ---- */
+.game-skullking .sheet-overlay{ position:fixed; inset:0; background:rgba(10,6,4,.5); display:flex; align-items:flex-end; justify-content:center; z-index:90; }
+.game-skullking .sheet{
+  width:100%; max-width:560px; background: var(--surface); color: var(--ink);
+  border-top:3px solid var(--gold); border-radius:20px 20px 0 0;
+  padding:12px 14px calc(14px + env(safe-area-inset-bottom));
+  max-height: 86vh; overflow-y: auto;
+}
+.game-skullking .sheet-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.game-skullking .sheet-player{ font-family:'Pirata One', cursive; font-size:1.1rem; max-width:60vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color: var(--gold); }
+.game-skullking .sheet-clear{ border:none; background:none; color:var(--ink-soft); font-size:1.3rem; opacity:.7; width:36px; cursor:pointer; }
+.game-skullking .sheet-total{ text-align:center; font-family:'Inter', sans-serif; font-weight:800; font-size:2.4rem; line-height:1.1; color:var(--teal); }
+.game-skullking .sheet-total.is-miss{ color: var(--red); }
+.game-skullking .sheet-count{ text-align:center; font-size:.8rem; font-weight:600; opacity:.85; margin-bottom:10px; min-height:1.1em; color: var(--ink-soft); }
+
+.game-skullking .field-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 2px; border-bottom: 1px solid var(--line); }
+.game-skullking .field-row:last-child{ border-bottom: none; }
+.game-skullking .field-label{ font-size:.85rem; color: var(--ink-soft); }
+.game-skullking .stepper{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.game-skullking .step-btn{
+  width:34px; height:34px; border-radius:10px; border:1px solid var(--line);
+  background: var(--surface-2); color:var(--ink); font-size:1.15rem; font-weight:700; cursor:pointer;
+}
+.game-skullking .stepper-value{ min-width:2ch; text-align:center; font-family:'Inter', sans-serif; font-weight:800; font-size:1.1rem; color: var(--ink); }
+.game-skullking .toggle{
+  border-radius:10px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink-soft);
+  padding:8px 12px; font-family:'Inter', sans-serif; font-weight:700; font-size:.8rem; cursor:pointer; flex-shrink:0;
+}
+.game-skullking .toggle-bonus.on{ background: var(--gold); border-color: var(--gold); color:#2b1810; }
+
+.game-skullking .bonus-section{ margin: 10px 0 4px; padding: 8px 10px; background: var(--surface-2); border-radius: 12px; }
+.game-skullking .bonus-title{ font-size:.75rem; font-weight:700; color: var(--gold); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+
+.game-skullking .sheet-actions{ display:flex; gap:10px; margin-top: 12px; }
+.game-skullking .sheet-actions .btn{ padding:12px 8px; }
+
+.game-skullking .log-toggle{ color: var(--ink-soft); }
+
+.game-skullking .rank-row{ display:grid; grid-template-columns:2rem 1fr auto; gap:8px; align-items:center; padding:9px 4px; border-bottom:1px solid var(--line); }
+.game-skullking .rank-pos{ font-size:1.2rem; text-align:center; }
+.game-skullking .rank-name{ font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.game-skullking .rank-score{ font-family:'Inter', sans-serif; font-weight:800; font-size:1.3rem; min-width:2.5ch; text-align:right; color: var(--ink); }
+.game-skullking .rank-row.first .rank-score{ color:var(--gold); }
+.game-skullking .modal-box .modal-title{ text-align:center; }
+.game-skullking .modal-box .modal-actions{ margin-top:14px; }
+
+.game-skullking .chip-entry.editing{ outline: 3px solid var(--gold); outline-offset: 1px; }
+.game-skullking .sheet-players{ display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:6px; scrollbar-width:none; }
+.game-skullking .sheet-players::-webkit-scrollbar{ display:none; }
+.game-skullking .sp{
+  flex:0 0 auto; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:999px;
+  padding:6px 12px; font-size:.8rem; font-weight:600; cursor:pointer; white-space:nowrap;
+}
+.game-skullking .sp.done{ background: rgba(47,125,110,0.25); border-color: var(--teal); }
+.game-skullking .sp.cur{ background:var(--red); border-color:var(--red); color:#fff; }
