@@ -13,7 +13,7 @@ const MARKUP = `
       <button class="icon-btn-sm" id="rankBtn" title="Classement">🏆</button>
       <button class="icon-btn-sm" id="gamesHistoryBtn" title="Historique des parties">🕓</button>
       <button class="icon-btn-sm" id="rulesBtn" title="Règles du compteur">ℹ️</button>
-      <button class="icon-btn-sm" id="undoBtn" title="Annuler la dernière étape">↩︎</button>
+      <button class="icon-btn-sm" id="undoBtn" title="Annuler la dernière manche">↩︎</button>
       <button class="icon-btn-sm" id="resetBtn" title="Remettre les scores à zéro">🔄</button>
       <button class="icon-btn-sm danger" id="resetAllBtn" title="Tout réinitialiser">🆕</button>
     </div>
@@ -30,7 +30,7 @@ const MARKUP = `
 <div id="rulesOverlay" class="modal-overlay hidden">
   <div class="modal-card">
     <h3 class="modal-title">Règles du compteur</h3>
-    <p class="modal-message">Chaque manche (1 à ${TOTAL_ROUNDS}) se joue en deux étapes : d'abord tout le monde annonce son <b>pari</b> (nombre de plis qu'il pense remporter) avant de jouer, puis une fois la manche jouée, tout le monde saisit le nombre de <b>plis réellement remportés</b>.<br><br>
+    <p class="modal-message">Chaque manche (1 à ${TOTAL_ROUNDS}), touche « + saisir » sous un joueur : annonce d'abord son <b>pari</b> (nombre de plis qu'il pense remporter), puis touche « Passer aux plis » une fois la manche jouée pour saisir le nombre de <b>plis réellement remportés</b>. Le pari annoncé reste affiché à côté du score pendant que la manche se joue.<br><br>
     <b>Pari 0 réussi</b> (0 pli) : +10 points par carte distribuée ce tour.<br>
     <b>Pari 0 raté</b> (≥1 pli) : −10 points par carte distribuée.<br>
     <b>Pari ≥1 réussi</b> (pile le bon nombre de plis) : +20 points par pli annoncé, plus les bonus de capture (14 couleur +10, 14 noir +20, sirène capturée par un pirate +20, pirate capturé par le Skull King +30, Skull King capturé par une sirène +40).<br>
@@ -50,7 +50,7 @@ export default function initSkullKing(container) {
   const STORAGE_KEY = 'skullking-state-v1';
 
   function freshState() {
-    return { players: [], log: [], history: [], round: 1, phase: 'bid', entries: {}, gameRecorded: false };
+    return { players: [], log: [], history: [], round: 1, entries: {}, gameRecorded: false };
   }
 
   function loadState() {
@@ -69,7 +69,6 @@ export default function initSkullKing(container) {
 
   let state = Object.assign(freshState(), loadState() || {});
   if (!state.entries || typeof state.entries !== 'object') state.entries = {};
-  if (state.phase !== 'bid' && state.phase !== 'tricks') state.phase = 'bid';
 
   const scoreboard = container.querySelector('#scoreboard');
   const roundZone = container.querySelector('#roundZone');
@@ -152,7 +151,7 @@ export default function initSkullKing(container) {
     state.history = state.history || [];
     state.history.push(JSON.stringify({
       players: state.players, log: state.log,
-      round: state.round, phase: state.phase, entries: state.entries, gameRecorded: state.gameRecorded
+      round: state.round, entries: state.entries, gameRecorded: state.gameRecorded
     }));
     if (state.history.length > 20) state.history.shift();
   }
@@ -177,10 +176,9 @@ export default function initSkullKing(container) {
     return e;
   }
 
-  function isBidDone(e) { return e.bidConfirmed || e.bidTouched; }
-  function isTricksDone(e) { return e.tricksConfirmed || e.tricksTouched; }
-  function isPhaseDone(e) { return state.phase === 'bid' ? isBidDone(e) : isTricksDone(e); }
-  function doneCount() { return state.players.filter((p) => isPhaseDone(entryFor(p.id))).length; }
+  function isBidSet(e) { return e.bidConfirmed || e.bidTouched; }
+  function isDone(e) { return e.tricksConfirmed || e.tricksTouched; }
+  function doneCount() { return state.players.filter((p) => isDone(entryFor(p.id))).length; }
   function bidSuccess(e) { return e.tricks === e.bid; }
 
   function roundScore(e, cards) {
@@ -202,16 +200,8 @@ export default function initSkullKing(container) {
     if (state.log.length > 40) state.log.length = 40;
   }
 
-  function validateBids() {
-    if (state.players.length === 0 || state.phase !== 'bid') return;
-    pushHistorySnapshot();
-    state.phase = 'tricks';
-    saveState();
-    render();
-  }
-
   function validateRound() {
-    if (state.players.length === 0 || state.phase !== 'tricks' || state.round > TOTAL_ROUNDS) return;
+    if (state.players.length === 0 || state.round > TOTAL_ROUNDS) return;
     pushHistorySnapshot();
     const cards = cardsForRound(state.round, state.players.length);
     const parts = [];
@@ -224,7 +214,6 @@ export default function initSkullKing(container) {
     });
     addLog(`Manche ${state.round} — ${parts.join(', ')}`);
     state.round += 1;
-    state.phase = 'bid';
     state.entries = {};
     if (!state.gameRecorded && state.round > TOTAL_ROUNDS) {
       const winner = pickLeader(state.players);
@@ -256,7 +245,6 @@ export default function initSkullKing(container) {
       state.players.forEach((p) => { p.score = 0; p.rounds = 0; });
       state.log = [];
       state.round = 1;
-      state.phase = 'bid';
       state.entries = {};
       state.gameRecorded = false;
       saveState();
@@ -282,23 +270,28 @@ export default function initSkullKing(container) {
     renderStat: (p) => {
       if (state.round > TOTAL_ROUNDS) return '';
       const e = entryFor(p.id);
-      let label, done, success = null;
-      if (state.phase === 'bid') {
-        done = isBidDone(e);
-        label = done ? `Pari ${e.bid}` : '+ saisir';
-      } else {
-        done = isTricksDone(e);
-        success = bidSuccess(e);
-        const cards = cardsForRound(state.round, state.players.length);
-        label = done ? (success ? '✓ ' : '✗ ') + fmtDelta(roundScore(e, cards)) : `Pari ${e.bid} · + saisir`;
-      }
-      return `<button type="button" class="chip-entry${done ? ' has-entry' : ''}${done && success === true ? ' is-hit' : ''}${done && success === false ? ' is-miss' : ''}${p.id === sheetId ? ' editing' : ''}" data-entry="${p.id}">${label}</button>`;
+      const bidSet = isBidSet(e);
+      const done = isDone(e);
+      const success = bidSuccess(e);
+      const cards = cardsForRound(state.round, state.players.length);
+      const bidBadge = bidSet ? `<div class="chip-bid">Pari : ${e.bid}</div>` : '';
+      const label = done
+        ? (success ? '✓ ' : '✗ ') + fmtDelta(roundScore(e, cards))
+        : (bidSet ? '+ saisir plis' : '+ saisir');
+      return `${bidBadge}<button type="button" class="chip-entry${done ? ' has-entry' : ''}${done && success ? ' is-hit' : ''}${done && !success ? ' is-miss' : ''}${p.id === sheetId ? ' editing' : ''}" data-entry="${p.id}">${label}</button>`;
     },
     beforeChange: () => pushHistorySnapshot(),
     afterChange: () => { saveState(); render(); }
   });
 
-  let sheetId = null; // player whose entry sheet is open
+  let sheetId = null;   // player whose entry sheet is open
+  let sheetView = 'bid'; // 'bid' | 'tricks', sub-step of the open sheet
+
+  function openSheet(id) {
+    sheetId = id;
+    sheetView = isBidSet(entryFor(id)) ? 'tricks' : 'bid';
+    renderSheet();
+  }
 
   function renderRoundZone() {
     if (state.players.length === 0) {
@@ -310,17 +303,13 @@ export default function initSkullKing(container) {
       return;
     }
     const cards = cardsForRound(state.round, state.players.length);
-    const stepLabel = state.phase === 'bid' ? 'annonce des paris' : 'plis remportés';
-    const btnLabel = state.phase === 'bid'
-      ? `Valider les paris · ${doneCount()}/${state.players.length}`
-      : `Valider la manche · ${doneCount()}/${state.players.length}`;
     roundZone.innerHTML = `
-      <div class="round-title">Manche ${state.round} / ${TOTAL_ROUNDS} · ${cards} pli${cards > 1 ? 's' : ''} — ${stepLabel}</div>
+      <div class="round-title">Manche ${state.round} / ${TOTAL_ROUNDS} · ${cards} pli${cards > 1 ? 's' : ''}</div>
       <div class="main-actions">
-        <button class="btn btn-validate" id="validateBtn">${btnLabel}</button>
+        <button class="btn btn-validate" id="validateBtn">Valider la manche · ${doneCount()}/${state.players.length}</button>
       </div>
     `;
-    container.querySelector('#validateBtn').onclick = state.phase === 'bid' ? validateBids : validateRound;
+    container.querySelector('#validateBtn').onclick = validateRound;
   }
 
   function closeSheet() {
@@ -353,73 +342,48 @@ export default function initSkullKing(container) {
     </div>`;
   }
 
-  function renderBidSheet(p, e, cards, next) {
-    sheetZone.innerHTML = `
-      <div class="sheet-overlay" id="sheetOverlay">
-        <div class="sheet">
-          <div class="sheet-players">
-            ${state.players.map((pl) => {
-              const pe = entryFor(pl.id);
-              return `<button class="sp${pl.id === p.id ? ' cur' : ''}${isBidDone(pe) ? ' done' : ''}" data-goto="${pl.id}">${isBidDone(pe) ? '✓ ' : ''}${escapeAttr(pl.name)}</button>`;
-            }).join('')}
-          </div>
-          <div class="sheet-top">
-            <span class="sheet-player">${escapeAttr(p.name)}</span>
-            <button class="sheet-clear" id="sheetClear" title="Remettre à 0">↺</button>
-          </div>
-          <div class="sheet-total">${e.bid}</div>
-          <div class="sheet-count">plis annoncés sur ${cards}</div>
+  function renderBidView(p, e, cards) {
+    return `
+      <div class="sheet-total">${e.bid}</div>
+      <div class="sheet-count">plis annoncés sur ${cards}</div>
 
-          ${stepperRow('Pari (plis annoncés)', 'bid', e.bid, 0, cards)}
+      ${stepperRow('Pari (plis annoncés)', 'bid', e.bid, 0, cards)}
 
-          <div class="sheet-actions">
-            <button class="btn btn-validate" id="okBtn">${next ? 'Suivant ›' : 'OK'}</button>
-          </div>
-        </div>
-      </div>`;
+      <div class="sheet-actions">
+        <button class="btn btn-validate" id="nextStepBtn">Passer aux plis ›</button>
+      </div>
+    `;
   }
 
-  function renderTricksSheet(p, e, cards, next) {
+  function renderTricksView(p, e, cards, next) {
     const success = bidSuccess(e);
     const total = roundScore(e, cards);
     const showBonus = e.bid > 0 && success;
     let countText = `Pari annoncé : ${e.bid} pli${e.bid > 1 ? 's' : ''}`;
-    if (isTricksDone(e)) countText = success ? '✓ pari réussi' : `✗ pari raté (écart de ${Math.abs(e.tricks - e.bid)})`;
+    if (isDone(e)) countText = success ? '✓ pari réussi' : `✗ pari raté (écart de ${Math.abs(e.tricks - e.bid)})`;
 
-    sheetZone.innerHTML = `
-      <div class="sheet-overlay" id="sheetOverlay">
-        <div class="sheet">
-          <div class="sheet-players">
-            ${state.players.map((pl) => {
-              const pe = entryFor(pl.id);
-              return `<button class="sp${pl.id === p.id ? ' cur' : ''}${isTricksDone(pe) ? ' done' : ''}" data-goto="${pl.id}">${isTricksDone(pe) ? '✓ ' : ''}${escapeAttr(pl.name)}</button>`;
-            }).join('')}
-          </div>
-          <div class="sheet-top">
-            <span class="sheet-player">${escapeAttr(p.name)}</span>
-            <button class="sheet-clear" id="sheetClear" title="Remettre à 0">↺</button>
-          </div>
-          <div class="sheet-total${success ? '' : ' is-miss'}">${fmtDelta(total)}</div>
-          <div class="sheet-count">${countText}</div>
+    return `
+      <div class="sheet-total${success ? '' : ' is-miss'}">${fmtDelta(total)}</div>
+      <div class="sheet-count">${countText}</div>
 
-          ${stepperRow('Plis remportés', 'tricks', e.tricks, 0, cards)}
+      ${stepperRow('Plis remportés', 'tricks', e.tricks, 0, cards)}
 
-          ${showBonus ? `
-            <div class="bonus-section">
-              <div class="bonus-title">Bonus de capture (pari réussi)</div>
-              ${stepperRow('14 couleur capturés', 'bonus14', e.bonus14, 0, 3)}
-              ${toggleRow('14 noir (atout) capturé', 'bonus14Black', e.bonus14Black, '+20')}
-              ${stepperRow('Sirène(s) capturée(s) par un pirate', 'mermaid', e.mermaid, 0, 2)}
-              ${stepperRow('Pirate(s) capturé(s) par le Skull King', 'pirate', e.pirate, 0, 5)}
-              ${toggleRow('Skull King capturé par une sirène', 'skullking', e.skullking, '+40')}
-            </div>
-          ` : ''}
-
-          <div class="sheet-actions">
-            <button class="btn btn-validate" id="okBtn">${next ? 'Suivant ›' : 'OK'}</button>
-          </div>
+      ${showBonus ? `
+        <div class="bonus-section">
+          <div class="bonus-title">Bonus de capture (pari réussi)</div>
+          ${stepperRow('14 couleur capturés', 'bonus14', e.bonus14, 0, 3)}
+          ${toggleRow('14 noir (atout) capturé', 'bonus14Black', e.bonus14Black, '+20')}
+          ${stepperRow('Sirène(s) capturée(s) par un pirate', 'mermaid', e.mermaid, 0, 2)}
+          ${stepperRow('Pirate(s) capturé(s) par le Skull King', 'pirate', e.pirate, 0, 5)}
+          ${toggleRow('Skull King capturé par une sirène', 'skullking', e.skullking, '+40')}
         </div>
-      </div>`;
+      ` : ''}
+
+      <div class="sheet-actions">
+        <button class="btn btn-ghost" id="backStepBtn">‹ Revoir le pari</button>
+        <button class="btn btn-validate" id="okBtn">${next ? 'Suivant ›' : 'OK'}</button>
+      </div>
+    `;
   }
 
   function renderSheet() {
@@ -431,26 +395,36 @@ export default function initSkullKing(container) {
     const refresh = () => { saveState(); renderSheet(); };
     renderScoreboard();
     const doneBtn = roundZone.querySelector('#validateBtn');
-    if (doneBtn) {
-      doneBtn.textContent = state.phase === 'bid'
-        ? `Valider les paris · ${doneCount()}/${state.players.length}`
-        : `Valider la manche · ${doneCount()}/${state.players.length}`;
-    }
+    if (doneBtn) doneBtn.textContent = `Valider la manche · ${doneCount()}/${state.players.length}`;
 
-    if (state.phase === 'bid') renderBidSheet(p, e, cards, next);
-    else renderTricksSheet(p, e, cards, next);
+    sheetZone.innerHTML = `
+      <div class="sheet-overlay" id="sheetOverlay">
+        <div class="sheet">
+          <div class="sheet-players">
+            ${state.players.map((pl) => {
+              const pe = entryFor(pl.id);
+              return `<button class="sp${pl.id === p.id ? ' cur' : ''}${isDone(pe) ? ' done' : ''}" data-goto="${pl.id}">${isDone(pe) ? '✓ ' : ''}${escapeAttr(pl.name)}</button>`;
+            }).join('')}
+          </div>
+          <div class="sheet-top">
+            <span class="sheet-player">${escapeAttr(p.name)}</span>
+            <button class="sheet-clear" id="sheetClear" title="Remettre à 0">↺</button>
+          </div>
+          ${sheetView === 'bid' ? renderBidView(p, e, cards) : renderTricksView(p, e, cards, next)}
+        </div>
+      </div>`;
 
     sheetZone.querySelector('#sheetOverlay').addEventListener('click', (ev) => {
       if (ev.target.id === 'sheetOverlay') closeSheet();
     });
     sheetZone.querySelectorAll('[data-goto]').forEach((b) => {
-      b.onclick = () => { saveState(); sheetId = b.getAttribute('data-goto'); renderSheet(); };
+      b.onclick = () => { saveState(); openSheet(b.getAttribute('data-goto')); };
     });
     const cur = sheetZone.querySelector('.sp.cur');
     if (cur) cur.scrollIntoView({ inline: 'center', block: 'nearest' });
 
     sheetZone.querySelector('#sheetClear').onclick = () => {
-      if (state.phase === 'bid') Object.assign(e, { bid: 0, bidTouched: false, bidConfirmed: false });
+      if (sheetView === 'bid') Object.assign(e, { bid: 0, bidTouched: false, bidConfirmed: false });
       else Object.assign(e, { tricks: 0, tricksTouched: false, tricksConfirmed: false, bonus14: 0, bonus14Black: false, mermaid: 0, pirate: 0, skullking: false });
       refresh();
     };
@@ -473,10 +447,22 @@ export default function initSkullKing(container) {
         refresh();
       };
     });
-    sheetZone.querySelector('#okBtn').onclick = () => {
-      if (state.phase === 'bid') e.bidConfirmed = true; else e.tricksConfirmed = true;
+
+    const nextStepBtn = sheetZone.querySelector('#nextStepBtn');
+    if (nextStepBtn) nextStepBtn.onclick = () => {
+      e.bidConfirmed = true;
+      e.bidTouched = true;
+      sheetView = 'tricks';
+      refresh();
+    };
+    const backStepBtn = sheetZone.querySelector('#backStepBtn');
+    if (backStepBtn) backStepBtn.onclick = () => { sheetView = 'bid'; refresh(); };
+    const okBtn = sheetZone.querySelector('#okBtn');
+    if (okBtn) okBtn.onclick = () => {
+      e.tricksConfirmed = true;
+      e.tricksTouched = true;
       saveState();
-      if (next) { sheetId = next; renderSheet(); } else closeSheet();
+      if (next) openSheet(next); else closeSheet();
     };
   }
 
@@ -486,8 +472,7 @@ export default function initSkullKing(container) {
     scoreboard.querySelectorAll('[data-entry]').forEach((btn) => {
       btn.addEventListener('click', (ev) => {
         ev.stopPropagation();
-        sheetId = btn.getAttribute('data-entry');
-        renderSheet();
+        openSheet(btn.getAttribute('data-entry'));
       });
     });
   }

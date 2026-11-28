@@ -63,6 +63,8 @@
 }
 .game-skullking .chip-add{ background: rgba(243,233,210,0.05); border-style: dashed; box-shadow: none; }
 
+.game-skullking .chip-bid{ font-size: 0.72rem; font-weight: 700; color: var(--gold); margin: 2px 0 4px; }
+
 .game-skullking .round-chip{ font-size: 0.78rem; font-weight: 700; white-space: nowrap; padding: 0 4px; color: var(--ink-soft); }
 
 .game-skullking .winner-banner{
@@ -92,6 +94,7 @@
 }
 .game-skullking .btn:active{ transform: scale(.98); }
 .game-skullking .btn-validate{ background: var(--red); color: #fff; border-color: var(--red); }
+.game-skullking .btn-ghost{ background: transparent; color: var(--ink-soft); flex: 0 0 auto; padding-left: 14px; padding-right: 14px; }
 
 .game-skullking .hidden{ display:none !important; }
 
