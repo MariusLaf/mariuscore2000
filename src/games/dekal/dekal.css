@@ -1,16 +1,17 @@
 @import '../../shared/game-ui.css';
 
-/* Palette violet/ardoise claire pour Dékal, distincte des autres jeux */
+/* Palette tirée de la vraie boîte Dékal : fond bordeaux/grenat profond,
+   tuiles hexagonales or/sarcelle, lettrage blanc. */
 .game-dekal{
-  --ink:#f3f1fb;
-  --ink-soft:rgba(243,241,251,0.62);
-  --bg-top:#241f38;
-  --bg-bottom:#14111f;
-  --surface:#302a47;
-  --surface-2:#3b3358;
-  --line: rgba(243,241,251,0.14);
-  --violet:#8b5cf6;
-  --teal:#2ec4a0;
+  --ink:#f7ece7;
+  --ink-soft:rgba(247,236,231,0.62);
+  --bg-top:#7a1d2c;
+  --bg-bottom:#3d0e16;
+  --surface:#5c1420;
+  --surface-2:#6e1a28;
+  --line: rgba(247,236,231,0.16);
+  --gold:#e0a52c;
+  --teal:#2f9e8f;
   color-scheme: dark;
 
   /* shared game-ui.css tokens */
@@ -20,11 +21,11 @@
   --ui-line: var(--line);
   --ui-ink: var(--ink);
   --ui-ink-soft: var(--ink-soft);
-  --ui-accent: var(--violet);
-  --ui-active-bg: var(--violet);
-  --ui-active-border: var(--violet);
-  --ui-active-ink: #fff;
-  --ui-drag-border: var(--violet);
+  --ui-accent: var(--gold);
+  --ui-active-bg: var(--gold);
+  --ui-active-border: var(--gold);
+  --ui-active-ink: #3d0e16;
+  --ui-drag-border: var(--gold);
   --ui-heading-color: var(--ink);
   --ui-score-font: 'Baloo 2', sans-serif;
   --ui-score-size: 1.25rem;
@@ -59,7 +60,7 @@
   border: 1px solid var(--line);
   color: var(--ink);
 }
-.game-dekal .chip-add{ background: rgba(243,241,251,0.05); border-style: dashed; box-shadow: none; }
+.game-dekal .chip-add{ background: rgba(247,236,231,0.05); border-style: dashed; box-shadow: none; }
 
 .game-dekal .round-chip{ font-size: 0.78rem; font-weight: 700; white-space: nowrap; padding: 0 4px; color: var(--ink-soft); }
 
@@ -78,7 +79,7 @@
   border:2px dashed var(--line); background:transparent; color:var(--ink-soft);
   font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.9rem; cursor:pointer;
 }
-.game-dekal .chip-entry.has-entry{ border-style:solid; border-color: var(--violet); background:var(--violet); color:#fff; }
+.game-dekal .chip-entry.has-entry{ border-style:solid; border-color: var(--gold); background:var(--gold); color:#3d0e16; }
 
 .game-dekal .main-actions{ display:flex; gap:10px; margin-bottom:18px; }
 .game-dekal .btn{
@@ -86,13 +87,13 @@
   font-family:'Baloo 2',sans-serif; font-weight:600; font-size:1rem; cursor:pointer;
 }
 .game-dekal .btn:active{ transform: scale(.98); }
-.game-dekal .btn-validate{ background: var(--violet); color: #fff; border-color: var(--violet); }
+.game-dekal .btn-validate{ background: var(--gold); color: #3d0e16; border-color: var(--gold); }
 
 .game-dekal .hidden{ display:none !important; }
 
 /* ---- Modales ---- */
 .game-dekal .modal-overlay{
-  position: fixed; inset: 0; background: rgba(10,9,16,0.65);
+  position: fixed; inset: 0; background: rgba(20,4,8,0.65);
   display:flex; align-items:center; justify-content:center; z-index: 100; padding: 20px;
 }
 .game-dekal .modal-card, .game-dekal .modal-box{
@@ -115,13 +116,13 @@
   font-family:'Baloo 2',sans-serif; font-weight:600; font-size:.9rem; cursor:pointer;
 }
 .game-dekal .modal-cancel{ background: var(--surface-2); color: var(--ink); }
-.game-dekal .modal-confirm{ background: var(--violet); color:#fff; border-color: var(--violet); }
+.game-dekal .modal-confirm{ background: var(--gold); color:#3d0e16; border-color: var(--gold); }
 
 /* ---- Feuille de saisie ---- */
-.game-dekal .sheet-overlay{ position:fixed; inset:0; background:rgba(10,9,16,.45); display:flex; align-items:flex-end; justify-content:center; z-index:90; }
+.game-dekal .sheet-overlay{ position:fixed; inset:0; background:rgba(20,4,8,.45); display:flex; align-items:flex-end; justify-content:center; z-index:90; }
 .game-dekal .sheet{
   width:100%; max-width:560px; background: var(--surface); color: var(--ink);
-  border-top:3px solid var(--violet); border-radius:20px 20px 0 0;
+  border-top:3px solid var(--gold); border-radius:20px 20px 0 0;
   padding:12px 14px calc(14px + env(safe-area-inset-bottom));
 }
 .game-dekal .sheet-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
@@ -154,7 +155,7 @@
 .game-dekal .rank-name{ font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .game-dekal .rank-left{ font-size:.72rem; opacity:.65; }
 .game-dekal .rank-score{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:1.3rem; min-width:2.5ch; text-align:right; }
-.game-dekal .rank-row.first .rank-score{ color:var(--teal); }
+.game-dekal .rank-row.first .rank-score{ color:var(--gold); }
 .game-dekal .modal-box .modal-title{ text-align:center; }
 .game-dekal .modal-box .modal-actions{ margin-top:14px; }
 
@@ -165,5 +166,5 @@
   flex:0 0 auto; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:999px;
   padding:6px 12px; font-size:.8rem; font-weight:600; cursor:pointer; white-space:nowrap;
 }
-.game-dekal .sp.done{ background: rgba(46,196,160,0.18); border-color: var(--teal); }
-.game-dekal .sp.cur{ background:var(--violet); border-color:var(--violet); color:#fff; }
+.game-dekal .sp.done{ background: rgba(47,158,143,0.22); border-color: var(--teal); }
+.game-dekal .sp.cur{ background:var(--gold); border-color:var(--gold); color:#3d0e16; }

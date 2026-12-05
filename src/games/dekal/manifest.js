@@ -8,11 +8,11 @@ let fontEl = null;
 export default {
   id: 'dekal',
   name: 'Dékal',
-  // Grille de 4 tuiles (plutôt qu'une carte à jouer) : Dékal se joue avec des
-  // tuiles numérotées disposées en grille 4×4, pas des cartes classiques.
-  icon: '<svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="9" height="9" rx="1.5"/><rect x="13" y="2" width="9" height="9" rx="1.5"/><rect x="2" y="13" width="9" height="9" rx="1.5"/><rect x="13" y="13" width="9" height="9" rx="1.5"/></svg>',
+  // Tuile hexagonale (plutôt qu'une carte à jouer) : les vraies tuiles Dékal
+  // sont des hexagones colorés avec un chiffre blanc, pas des cartes classiques.
+  icon: '<svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="12,2 20.7,7 20.7,17 12,22 3.3,17 3.3,7" fill="#2f9e8f"/><text x="12" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="11" fill="#ffffff">5</text></svg>',
   description: "Compteur de points pour le jeu de tuiles Dékal (cumul jusqu'à 100 points).",
-  themeColor: '#8b5cf6',
+  themeColor: '#7a1628',
 
   async mount(container) {
     styleEl = document.createElement('style');
