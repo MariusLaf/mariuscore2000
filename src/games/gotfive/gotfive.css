@@ -1,19 +1,19 @@
 @import '../../shared/game-ui.css';
 
 .game-gotfive {
-  --bg: #14181F;
-  --surface: #1C222B;
-  --surface-2: #262D38;
-  --ink: #E6E9EF;
-  --ink-soft: #9AA4B2;
-  --accent: #A98BF0;
-  --accent-ink: #10151D;
-  --line: #333C4A;
-  --danger: #DE8676;
-  --danger-soft: #4A2C26;
+  --bg: #761C70;
+  --surface: #F8E3B8;
+  --surface-2: #FFF1D2;
+  --ink: #4A1047;
+  --ink-soft: #7A4A72;
+  --accent: #F5A11D;
+  --accent-ink: #3A0C38;
+  --line: #E3C68E;
+  --danger: #B3261E;
+  --danger-soft: #E8B4A8;
   --success: #7BC47F;
   --shadow: rgba(0, 0, 0, 0.35);
-  color-scheme: dark;
+  color-scheme: light;
 
   /* shared game-ui.css tokens */
   --ui-surface: var(--surface);
@@ -25,9 +25,13 @@
   --ui-active-bg: var(--accent);
   --ui-active-border: var(--accent);
   --ui-active-ink: var(--accent-ink);
-  --ui-heading-color: var(--ink);
-  --ui-score-font: inherit;
-  --ui-score-size: 1.15rem;
+  --ui-heading-color: #F8E3B8;
+  --ui-heading-font: 'Lilita One', 'Arial Rounded MT Bold', sans-serif;
+  --ui-heading-weight: 400;
+  --ui-heading-size: 2rem;
+  --ui-score-font: 'Lilita One', 'Arial Rounded MT Bold', sans-serif;
+  --ui-score-weight: 400;
+  --ui-score-size: 1.7rem;
   --ui-chip-min-width: 92px;
   --ui-shadow: var(--shadow);
   --ui-danger: var(--danger);
@@ -37,7 +41,7 @@
   display: block;
   min-height: 100%;
   background: var(--bg);
-  color: var(--ink);
+  color: #F8E3B8;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -61,28 +65,40 @@
 .game-gotfive .chip.active .chip-extra { color: var(--accent-ink); opacity: 0.85; }
 .game-gotfive .chip.active .chip-extra.has-some { color: var(--accent-ink); opacity: 1; }
 
+.game-gotfive .brand h1 { text-transform: uppercase; }
+.game-gotfive .brand h1 .dot { color: var(--accent); }
+
 .game-gotfive .section-label {
-  font-size: 12.5px;
-  color: var(--ink-soft);
-  margin: 0 0 8px 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #F8E3B8;
+  margin: 0 0 10px 2px;
 }
 
+/* Une couleur de tuile par joueur, reprise sur sa fiche et son bouton. */
+.game-gotfive .chip:nth-child(1), .game-gotfive .winner-btn:nth-child(1) { --tile: #1E9E4A; --tile-ink: #fff; }
+.game-gotfive .chip:nth-child(2), .game-gotfive .winner-btn:nth-child(2) { --tile: #E794C6; --tile-ink: #4A1047; }
+.game-gotfive .chip:nth-child(3), .game-gotfive .winner-btn:nth-child(3) { --tile: #2596B8; --tile-ink: #fff; }
+.game-gotfive .chip:nth-child(4), .game-gotfive .winner-btn:nth-child(4) { --tile: #D8232A; --tile-ink: #fff; }
+.game-gotfive .chip:not(.chip-add) { border-top: 8px solid var(--tile, var(--line)); }
+.game-root.game-gotfive .chip-add { color: #F8E3B8; border-color: #F8E3B8; opacity: 0.85; }
 .game-gotfive .scoreboard.full .chip-add { display: none; }
+
 .game-gotfive .winner-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 .game-gotfive .winner-btn {
-  min-height: 84px;
-  border-radius: 14px;
-  border: 1px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
-  color: var(--accent);
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 1.1rem;
+  min-height: 92px;
+  border: none;
+  border-radius: 20px;
+  background: var(--tile);
+  color: var(--tile-ink);
+  box-shadow: inset 0 -7px 0 rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.25);
+  font-family: 'Lilita One', 'Arial Rounded MT Bold', sans-serif;
+  font-size: 1.4rem;
   overflow-wrap: anywhere;
   cursor: pointer;
 }
