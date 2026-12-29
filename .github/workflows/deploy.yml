@@ -25,6 +25,22 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Version bêta : la branche `beta` est publiée sous /beta/. Un échec ici
+      # ne bloque jamais la mise en ligne de la version principale.
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: beta
+          path: beta-src
+      - name: Build bêta
+        continue-on-error: true
+        working-directory: beta-src
+        env:
+          BETA: '1'
+        run: |
+          npm ci
+          npm run build
+          cp -r dist ../dist/beta
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
