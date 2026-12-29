@@ -1,5 +1,6 @@
 import { IS_BETA } from './beta-storage.js';
 import { isHidden, setHidden, visibleGames } from './prefs.js';
+import { createStats } from './stats.js';
 
 export function renderHome(root, games, onSelect) {
   const wrap = document.createElement('div');
@@ -100,5 +101,15 @@ export function renderHome(root, games, onSelect) {
   });
 
   wrap.appendChild(grid);
+
+  // Un seul accès, discret, sous la grille : l'en-tête reste inchangé.
+  const openStats = createStats(wrap, games);
+  const statsLink = document.createElement('button');
+  statsLink.type = 'button';
+  statsLink.className = 'stats-link';
+  statsLink.textContent = '📊 Statistiques';
+  statsLink.addEventListener('click', openStats);
+  wrap.appendChild(statsLink);
+
   root.appendChild(wrap);
 }
