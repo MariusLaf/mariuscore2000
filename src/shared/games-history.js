@@ -12,7 +12,7 @@ function escapeAttr(s) {
 
 const dateFormatter = new Intl.DateTimeFormat('fr-CH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
-export function createGamesHistory({ container, button, storageKey }) {
+export function createGamesHistory({ container, button, storageKey, showScores = true, onChange = () => {} }) {
   function load() {
     try {
       const raw = localStorage.getItem(storageKey);
@@ -51,7 +51,7 @@ export function createGamesHistory({ container, button, storageKey }) {
       const players = game.players
         .slice()
         .sort((a, b) => b.score - a.score)
-        .map((p) => `<span class="history-player${p.name === game.winnerName ? ' winner' : ''}">${escapeAttr(p.name)} ${p.score}</span>`)
+        .map((p) => `<span class="history-player${p.name === game.winnerName ? ' winner' : ''}">${escapeAttr(p.name)}${showScores ? ' ' + p.score : ''}</span>`)
         .join('');
       return `<div class="history-item">
         <div class="history-item-top">
@@ -66,6 +66,7 @@ export function createGamesHistory({ container, button, storageKey }) {
       btn.addEventListener('click', () => {
         save(load().filter((g) => g.id !== btn.getAttribute('data-delete')));
         renderList();
+        onChange();
       });
     });
   }
@@ -78,20 +79,27 @@ export function createGamesHistory({ container, button, storageKey }) {
   overlay.querySelector('.games-history-clear').addEventListener('click', () => {
     save([]);
     renderList();
+    onChange();
   });
 
-  function record(winnerName, players) {
+  function record(winnerName, players, winnerId) {
     const list = load();
     list.unshift({
       id: uid(),
       date: new Date().toISOString(),
       winnerName,
+      winnerId,
       players: players.map((p) => ({ name: p.name, score: p.score }))
     });
     save(list.slice(0, 100));
   }
 
-  return { record };
+  function removeLast() {
+    save(load().slice(1));
+    onChange();
+  }
+
+  return { record, removeLast, list: load };
 }
 
 // The player with the highest score, for games without a fixed win condition

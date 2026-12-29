@@ -1,0 +1,17 @@
+name: Publier la bêta
+
+# Un push sur `beta` relance le déploiement de `main`, qui construit les deux versions.
+on:
+  push:
+    branches: [beta]
+
+permissions:
+  actions: write
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

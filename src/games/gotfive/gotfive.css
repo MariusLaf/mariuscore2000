@@ -1,0 +1,134 @@
+@import '../../shared/game-ui.css';
+
+.game-gotfive {
+  --bg: #14181F;
+  --surface: #1C222B;
+  --surface-2: #262D38;
+  --ink: #E6E9EF;
+  --ink-soft: #9AA4B2;
+  --accent: #A98BF0;
+  --accent-ink: #10151D;
+  --line: #333C4A;
+  --danger: #DE8676;
+  --danger-soft: #4A2C26;
+  --success: #7BC47F;
+  --shadow: rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+
+  /* shared game-ui.css tokens */
+  --ui-surface: var(--surface);
+  --ui-surface-2: var(--surface-2);
+  --ui-line: var(--line);
+  --ui-ink: var(--ink);
+  --ui-ink-soft: var(--ink-soft);
+  --ui-accent: var(--accent);
+  --ui-active-bg: var(--accent);
+  --ui-active-border: var(--accent);
+  --ui-active-ink: var(--accent-ink);
+  --ui-heading-color: var(--ink);
+  --ui-score-font: inherit;
+  --ui-score-size: 1.15rem;
+  --ui-chip-min-width: 92px;
+  --ui-shadow: var(--shadow);
+  --ui-danger: var(--danger);
+  --ui-danger-border: var(--danger-soft);
+  --ui-success: var(--success);
+
+  display: block;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.game-gotfive * { box-sizing: border-box; }
+
+.game-gotfive .wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 18px 40px;
+  min-height: 100%;
+}
+
+.game-gotfive .chip-extra {
+  font-size: 10px;
+  color: var(--ink-soft);
+  margin: 3px 0 0;
+  white-space: nowrap;
+}
+.game-gotfive .chip-extra.has-some { color: var(--accent); font-weight: 600; }
+.game-gotfive .chip.active .chip-extra { color: var(--accent-ink); opacity: 0.85; }
+.game-gotfive .chip.active .chip-extra.has-some { color: var(--accent-ink); opacity: 1; }
+
+.game-gotfive .section-label {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin: 0 0 8px 2px;
+}
+
+.game-gotfive .scoreboard.full .chip-add { display: none; }
+.game-gotfive .winner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.game-gotfive .winner-btn {
+  min-height: 84px;
+  border-radius: 14px;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.game-gotfive .winner-btn:active { transform: scale(0.95); }
+
+.game-gotfive .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 24, 31, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 60;
+}
+.game-gotfive .modal-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 10px 30px var(--shadow);
+}
+.game-gotfive .modal-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0 0 10px;
+}
+.game-gotfive .modal-message {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin: 0 0 18px;
+  text-align: left;
+}
+.game-gotfive .modal-ok {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.game-gotfive .hidden { display: none !important; }

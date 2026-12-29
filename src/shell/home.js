@@ -1,3 +1,6 @@
+import { IS_BETA } from './beta-storage.js';
+import { isHidden, setHidden, visibleGames } from './prefs.js';
+
 export function renderHome(root, games, onSelect) {
   const wrap = document.createElement('div');
   wrap.className = 'home-screen';
@@ -6,8 +9,11 @@ export function renderHome(root, games, onSelect) {
   header.className = 'home-header';
   header.innerHTML = `
     <div class="home-header-top">
-      <h1>MariuScore2000</h1>
+      <h1>MariuScore2000${IS_BETA ? '<span class="beta-badge">bêta</span>' : ''}</h1>
+      <div class="home-header-actions">
+      <button type="button" class="feedback-btn" id="settingsBtn" title="Mes jeux">⚙️</button>
       <button type="button" class="feedback-btn" id="feedbackBtn" title="Suggérer un jeu ou signaler un bug">💡</button>
+      </div>
     </div>
     <p>Choisis un jeu pour commencer à compter les points.</p>
   `;
@@ -37,7 +43,10 @@ export function renderHome(root, games, onSelect) {
   const grid = document.createElement('div');
   grid.className = 'home-grid';
 
-  games.forEach((manifest) => {
+  function renderGrid() {
+  grid.innerHTML = '';
+  const shown = visibleGames(games);
+  shown.forEach((manifest) => {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'game-card';
@@ -53,12 +62,42 @@ export function renderHome(root, games, onSelect) {
     grid.appendChild(card);
   });
 
-  if (games.length === 0) {
+  if (shown.length === 0) {
     const empty = document.createElement('p');
     empty.className = 'home-empty';
-    empty.textContent = 'Aucun jeu pour le moment.';
+    empty.textContent = games.length ? 'Tous les jeux sont masqués : active-les avec ⚙️.' : 'Aucun jeu pour le moment.';
     grid.appendChild(empty);
   }
+  }
+  renderGrid();
+
+  const settings = document.createElement('div');
+  settings.className = 'feedback-overlay hidden';
+  settings.innerHTML = `
+    <div class="feedback-card settings-card">
+      <p><strong>Mes jeux</strong></p>
+      <div class="settings-list">
+        ${games.map((g) => `
+          <label class="settings-row">
+            <span>${g.name}</span>
+            <input type="checkbox" data-game="${g.id}" ${isHidden(g.id) ? '' : 'checked'}>
+          </label>`).join('')}
+      </div>
+      <button type="button" class="feedback-close">Fermer</button>
+    </div>
+  `;
+  wrap.appendChild(settings);
+  settings.querySelectorAll('[data-game]').forEach((box) => {
+    box.addEventListener('change', () => {
+      setHidden(box.dataset.game, !box.checked);
+      renderGrid();
+    });
+  });
+  header.querySelector('#settingsBtn').addEventListener('click', () => settings.classList.remove('hidden'));
+  settings.querySelector('.feedback-close').addEventListener('click', () => settings.classList.add('hidden'));
+  settings.addEventListener('click', (e) => {
+    if (e.target === settings) settings.classList.add('hidden');
+  });
 
   wrap.appendChild(grid);
   root.appendChild(wrap);

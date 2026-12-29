@@ -1,5 +1,7 @@
+import { IS_BETA } from './beta-storage.js';
 import './shell.css';
 import { renderHome } from './home.js';
+import { markPlayed } from './prefs.js';
 
 const manifestModules = import.meta.glob('../games/*/manifest.js', { eager: true });
 const games = Object.values(manifestModules)
@@ -51,7 +53,7 @@ async function render() {
   const route = parseRoute();
 
   if (route.name === 'home') {
-    document.title = 'MariuScore2000';
+    document.title = IS_BETA ? 'MariuScore Bêta' : 'MariuScore2000';
     // Un jeu en bêta (manifest.beta) reste jouable via son lien direct #/game/<id>
     // mais n'apparaît pas sur la grille publique.
     renderHome(root, games.filter((g) => !g.beta), (gameId) => {
@@ -67,6 +69,7 @@ async function render() {
   }
 
   document.title = `${manifest.name} — MariuScore2000`;
+  markPlayed(manifest.id);
 
   const backBar = document.createElement('div');
   backBar.className = 'game-back-bar';

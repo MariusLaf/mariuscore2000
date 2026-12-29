@@ -185,3 +185,28 @@ body {
 .game-screen {
   min-height: calc(100% - 48px);
 }
+
+/* ---- Mes jeux ---- */
+.home-header-actions { display: flex; gap: 8px; }
+.beta-badge {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--shell-accent);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  vertical-align: middle;
+}
+.settings-card { display: flex; flex-direction: column; max-height: 80vh; }
+.settings-list { overflow-y: auto; margin-bottom: 14px; }
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--shell-line);
+  text-align: left;
+  cursor: pointer;
+}
+.settings-row input { width: 22px; height: 22px; accent-color: var(--shell-accent); }
+/* Le titre rétrécit pour laisser la place aux deux boutons sur petit écran. */
+.home-header h1 { min-width: 0; font-size: clamp(1.2rem, 5.6vw, 1.8rem); }
