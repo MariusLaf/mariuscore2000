@@ -1,16 +1,16 @@
 @import '../../shared/game-ui.css';
 
-/* Palette inspirée de la boîte Skull King : fond brun/noir, parchemin, or et rouge pirate */
+/* Palette inspirée de la boîte Skull King : mer d'orage bleu-vert, parchemin, or et rouge kraken */
 .game-skullking{
   --ink:#f3e9d2;
   --ink-soft:rgba(243,233,210,0.62);
-  --bg-top:#2b1810;
-  --bg-bottom:#140b08;
-  --surface:#3a2418;
-  --surface-2:#4a2f1e;
+  --bg-top:#1f566b;
+  --bg-bottom:#0b1726;
+  --surface:#163247;
+  --surface-2:#20445c;
   --line: rgba(243,233,210,0.16);
-  --gold:#d4af37;
-  --red:#b5261f;
+  --gold:#f2b32c;
+  --red:#c22f24;
   --teal:#2f7d6e;
   color-scheme: dark;
 
@@ -100,7 +100,7 @@
 
 /* ---- Modales ---- */
 .game-skullking .modal-overlay{
-  position: fixed; inset: 0; background: rgba(10,6,4,0.7);
+  position: fixed; inset: 0; background: rgba(5,12,20,0.7);
   display:flex; align-items:center; justify-content:center; z-index: 100; padding: 20px;
 }
 .game-skullking .modal-card, .game-skullking .modal-box{
@@ -115,7 +115,7 @@
 .game-skullking .modal-ok{
   width:100%; border:1px solid var(--line); border-radius:12px; padding:12px 8px;
   font-family:'Inter', sans-serif; font-weight:700; font-size:.95rem; cursor:pointer;
-  background: var(--gold); color: #2b1810;
+  background: var(--gold); color: #0b1726;
 }
 .game-skullking .modal-actions{ display:flex; gap:10px; }
 .game-skullking .modal-actions button{
@@ -126,7 +126,7 @@
 .game-skullking .modal-confirm{ background: var(--red); color:#fff; border-color: var(--red); }
 
 /* ---- Feuille de saisie de la manche ---- */
-.game-skullking .sheet-overlay{ position:fixed; inset:0; background:rgba(10,6,4,.5); display:flex; align-items:flex-end; justify-content:center; z-index:90; }
+.game-skullking .sheet-overlay{ position:fixed; inset:0; background:rgba(5,12,20,.5); display:flex; align-items:flex-end; justify-content:center; z-index:90; }
 .game-skullking .sheet{
   width:100%; max-width:560px; background: var(--surface); color: var(--ink);
   border-top:3px solid var(--gold); border-radius:20px 20px 0 0;
@@ -153,7 +153,7 @@
   border-radius:10px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink-soft);
   padding:8px 12px; font-family:'Inter', sans-serif; font-weight:700; font-size:.8rem; cursor:pointer; flex-shrink:0;
 }
-.game-skullking .toggle-bonus.on{ background: var(--gold); border-color: var(--gold); color:#2b1810; }
+.game-skullking .toggle-bonus.on{ background: var(--gold); border-color: var(--gold); color:#0b1726; }
 
 .game-skullking .bonus-section{ margin: 10px 0 4px; padding: 8px 10px; background: var(--surface-2); border-radius: 12px; }
 .game-skullking .bonus-title{ font-size:.75rem; font-weight:700; color: var(--gold); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }

@@ -1,18 +1,18 @@
 @import '../../shared/game-ui.css';
 
-/* Palette tirée de la boîte Flip 7 : fond turquoise, contours bleu nuit, cartes crème, accents jaune/orange/corail/bleu */
+/* Palette tirée de la boîte Flip 7 With a Vengeance : fond bleu profond, cartes crème, corail et jaune */
 .game-flip7v{
-  --navy:#3a0f2e;
-  --navy-soft:rgba(58,15,46,0.7);
-  --teal-top:#8e2440;
-  --teal-bottom:#3a0f2e;
+  --navy:#1f2566;
+  --navy-soft:rgba(31,37,102,0.7);
+  --teal-top:#17759d;
+  --teal-bottom:#1f2566;
   --cream:#fff6dc;
   --yellow:#fcd63c;
   --orange:#f58a2e;
-  --coral:#ee5a5f;
+  --coral:#d9433a;
   --blue:#4f8fd9;
   --green:#a8c93a;
-  --line: rgba(58,15,46,0.28);
+  --line: rgba(31,37,102,0.28);
   color-scheme: light;
 
   /* shared game-ui.css tokens */
@@ -31,7 +31,7 @@
   --ui-score-font: 'Fredoka', sans-serif;
   --ui-score-size: 1.25rem;
   --ui-chip-min-width: 92px;
-  --ui-shadow: rgba(58,15,46,0.35);
+  --ui-shadow: rgba(31,37,102,0.35);
   --ui-danger: #b3262d;
   --ui-danger-border: rgba(179,38,45,0.4);
   --ui-success: #3d7a1f;
@@ -98,7 +98,7 @@
 
 /* ---- Modales ---- */
 .game-flip7v .modal-overlay{
-  position: fixed; inset: 0; background: rgba(58,15,46,0.6);
+  position: fixed; inset: 0; background: rgba(31,37,102,0.6);
   display:flex; align-items:center; justify-content:center; z-index: 100; padding: 20px;
 }
 .game-flip7v .modal-card, .game-flip7v .modal-box{
@@ -124,7 +124,7 @@
 .game-flip7v .modal-confirm{ background: var(--coral); color:#fff; }
 
 /* ---- Feuille de saisie des cartes ---- */
-.game-flip7v .sheet-overlay{ position:fixed; inset:0; background:rgba(58,15,46,.25); display:flex; align-items:flex-end; justify-content:center; z-index:90; }
+.game-flip7v .sheet-overlay{ position:fixed; inset:0; background:rgba(31,37,102,.25); display:flex; align-items:flex-end; justify-content:center; z-index:90; }
 .game-flip7v .sheet{
   width:100%; max-width:560px; background: var(--cream); color: var(--navy);
   border-top:3px solid var(--navy); border-radius:20px 20px 0 0;
@@ -132,7 +132,7 @@
 }
 .game-flip7v .sheet-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .game-flip7v .sheet-player{ font-family:'Fredoka',sans-serif; font-weight:600; max-width:30vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.game-flip7v .sheet-tabs{ display:flex; background:rgba(58,15,46,.12); border-radius:999px; padding:3px; }
+.game-flip7v .sheet-tabs{ display:flex; background:rgba(31,37,102,.12); border-radius:999px; padding:3px; }
 .game-flip7v .sheet-tab{ border:none; background:none; color:var(--navy); padding:7px 14px; border-radius:999px; font-weight:700; font-size:.8rem; cursor:pointer; }
 .game-flip7v .sheet-tab.on{ background:var(--navy); color:var(--cream); }
 .game-flip7v .sheet-clear{ border:none; background:none; color:var(--navy); font-size:1.3rem; opacity:.7; width:36px; cursor:pointer; }
@@ -186,7 +186,7 @@
   flex:0 0 auto; border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:999px;
   padding:6px 12px; font-size:.8rem; font-weight:600; cursor:pointer; white-space:nowrap;
 }
-.game-flip7v .sp.done{ background:rgba(58,15,46,.12); }
+.game-flip7v .sp.done{ background:rgba(31,37,102,.12); }
 .game-flip7v .sp.bust{ color:var(--coral); }
 .game-flip7v .sp.cur{ background:var(--navy); border-color:var(--navy); color:#fff; }
 
@@ -196,3 +196,9 @@
 .game-flip7v .toggle.on{ background:var(--orange); border-color:var(--orange); color:#fff; }
 .game-flip7v .steal-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:8px; }
 .game-flip7v .sheet{ max-height:92vh; overflow-y:auto; }
+
+.game-flip7v .brand h1{ color: var(--yellow); }
+.game-flip7v .brand h1 .dot{ color: var(--coral); }
+.game-flip7v .scoreboard .chip:not(.chip-add){ border: 3px solid var(--yellow); }
+.game-flip7v .btn-validate{ background: var(--coral); border-color: var(--cream); }
+.game-flip7v .scoreboard .chip-add{ color: var(--cream); border-color: var(--cream); background: rgba(255,246,220,0.14); opacity:1; }

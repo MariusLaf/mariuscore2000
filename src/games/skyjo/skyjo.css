@@ -1,20 +1,20 @@
 @import '../../shared/game-ui.css';
 
-/* Palette inspirée de la boîte Skyjo : fond sombre, cartes vives rouge/jaune/vert/bleu */
+/* Palette inspirée de la boîte Skyjo : fond turquoise-vert, cartes blanches rouge/jaune/vert/bleu */
 .game-skyjo{
-  --ink:#f4f3f8;
-  --ink-soft:rgba(244,243,248,0.62);
-  --bg-top:#232339;
-  --bg-bottom:#14141f;
-  --surface:#2b2b42;
-  --surface-2:#343452;
-  --line: rgba(244,243,248,0.14);
-  --red:#ff4d6d;
-  --yellow:#ffd23f;
-  --green:#2ec4a0;
-  --blue:#4d8cff;
-  --purple:#9b6bff;
-  color-scheme: dark;
+  --ink:#1d2257;
+  --ink-soft:rgba(29,34,87,0.66);
+  --bg-top:#00796f;
+  --bg-bottom:#2f8f4e;
+  --surface:#ffffff;
+  --surface-2:#e6f4f1;
+  --line:rgba(29,34,87,0.18);
+  --red:#d6303f;
+  --yellow:#ffd91f;
+  --green:#2e9e4f;
+  --blue:#1f6fc4;
+  --purple:#2b3590;
+  color-scheme: light;
 
   /* shared game-ui.css tokens */
   --ui-surface: var(--surface);
@@ -23,19 +23,19 @@
   --ui-line: var(--line);
   --ui-ink: var(--ink);
   --ui-ink-soft: var(--ink-soft);
-  --ui-accent: var(--red);
-  --ui-active-bg: var(--red);
-  --ui-active-border: var(--red);
+  --ui-accent:var(--yellow);
+  --ui-active-bg:var(--purple);
+  --ui-active-border:var(--purple);
   --ui-active-ink: #fff;
   --ui-drag-border: var(--yellow);
-  --ui-heading-color: var(--ink);
+  --ui-heading-color:#fff;
   --ui-score-font: 'Baloo 2', sans-serif;
   --ui-score-size: 1.25rem;
   --ui-chip-min-width: 92px;
-  --ui-shadow: rgba(0,0,0,0.45);
-  --ui-danger: #ff6b6b;
-  --ui-danger-border: rgba(255,107,107,0.4);
-  --ui-success: #2ec4a0;
+  --ui-shadow:rgba(0,40,35,0.35);
+  --ui-danger:#b3202e;
+  --ui-danger-border:rgba(179,32,46,0.4);
+  --ui-success:#1f7a3a;
 
   display: block;
   min-height: 100%;
@@ -52,7 +52,7 @@
 
 .game-skyjo .wrap{ max-width: 560px; margin: 0 auto; padding-bottom: 40px; }
 
-.game-skyjo .brand h1{ font-family:'Baloo 2', sans-serif; font-weight:800; color: var(--ink); }
+.game-skyjo .brand h1{ font-family:'Baloo 2', sans-serif; font-weight:800; color: #fff; }
 .game-skyjo .brand h1 .dot{ color: var(--yellow); }
 
 .game-skyjo .scoreboard .chip{
@@ -176,3 +176,13 @@
 }
 .game-skyjo .sp.done{ background: rgba(46,196,160,0.18); border-color: var(--green); }
 .game-skyjo .sp.cur{ background:var(--red); border-color:var(--red); color:#fff; }
+
+/* Textes posés directement sur le fond turquoise */
+.game-skyjo .round-chip, .game-skyjo .round-title, .game-skyjo .empty, .game-skyjo .log-toggle{ color:#fff; }
+.game-skyjo .btn-validate{ background: var(--purple); border-color: #fff; }
+.game-skyjo .scoreboard .chip-add{ background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.7); color:#fff; opacity:1; }
+.game-skyjo .scoreboard .chip:not(.chip-add){ border-top: 7px solid var(--card); }
+.game-skyjo .scoreboard .chip:nth-child(4n+1){ --card: var(--red); }
+.game-skyjo .scoreboard .chip:nth-child(4n+2){ --card: var(--yellow); }
+.game-skyjo .scoreboard .chip:nth-child(4n+3){ --card: var(--green); }
+.game-skyjo .scoreboard .chip:nth-child(4n+4){ --card: var(--blue); }
