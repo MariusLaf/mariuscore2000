@@ -55,7 +55,7 @@ export function createGamesHistory({ container, button, storageKey, showScores =
         .join('');
       return `<div class="history-item">
         <div class="history-item-top">
-          <span class="history-date">${escapeAttr(dateLabel)}</span>
+          <span class="history-date">${escapeAttr(dateLabel)}${game.detail ? ' · ' + escapeAttr(game.detail) : ''}</span>
           <button type="button" class="history-delete" data-delete="${game.id}" aria-label="Supprimer cette partie">×</button>
         </div>
         <div class="history-players">${players}</div>
@@ -82,13 +82,15 @@ export function createGamesHistory({ container, button, storageKey, showScores =
     onChange();
   });
 
-  function record(winnerName, players, winnerId) {
+  // `detail` (facultatif) précise comment la partie a été gagnée.
+  function record(winnerName, players, winnerId, detail) {
     const list = load();
     list.unshift({
       id: uid(),
       date: new Date().toISOString(),
       winnerName,
       winnerId,
+      detail,
       players: players.map((p) => ({ name: p.name, score: p.score }))
     });
     save(list.slice(0, 100));

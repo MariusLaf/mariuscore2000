@@ -1,0 +1,148 @@
+@import '../../shared/game-ui.css';
+
+.game-san {
+  --bg: #2c3847;
+  --surface: #f4efe2;
+  --surface-2: #fffaf0;
+  --ink: #232d3a;
+  --ink-soft: #566274;
+  --accent: #e9b33c;
+  --accent-ink: #232d3a;
+  --line: #d8cfb8;
+  --danger: #B3261E;
+  --danger-soft: #E8B4A8;
+  --success: #7BC47F;
+  --shadow: rgba(0, 0, 0, 0.35);
+  color-scheme: light;
+
+  /* shared game-ui.css tokens */
+  --ui-surface: var(--surface);
+  --ui-surface-2: var(--surface-2);
+  --ui-line: var(--line);
+  --ui-ink: var(--ink);
+  --ui-ink-soft: var(--ink-soft);
+  --ui-accent: var(--accent);
+  --ui-active-bg: var(--accent);
+  --ui-active-border: var(--accent);
+  --ui-active-ink: var(--accent-ink);
+  --ui-heading-color: #f4efe2;
+  --ui-heading-font: 'Russo One', 'Arial Rounded MT Bold', sans-serif;
+  --ui-heading-weight: 400;
+  --ui-heading-size: 2rem;
+  --ui-score-font: 'Russo One', 'Arial Rounded MT Bold', sans-serif;
+  --ui-score-weight: 400;
+  --ui-score-size: 1.7rem;
+  --ui-chip-min-width: 92px;
+  --ui-shadow: var(--shadow);
+  --ui-danger: var(--danger);
+  --ui-danger-border: var(--danger-soft);
+  --ui-success: var(--success);
+
+  display: block;
+  min-height: 100%;
+  background: var(--bg);
+  color: #f4efe2;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.game-san * { box-sizing: border-box; }
+
+.game-san .wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 18px 40px;
+  min-height: 100%;
+}
+
+.game-san .chip-extra {
+  font-size: 10px;
+  color: var(--ink-soft);
+  margin: 3px 0 0;
+  white-space: nowrap;
+}
+.game-san .chip-extra.has-some { color: var(--accent); font-weight: 600; }
+.game-san .chip.active .chip-extra { color: var(--accent-ink); opacity: 0.85; }
+.game-san .chip.active .chip-extra.has-some { color: var(--accent-ink); opacity: 1; }
+
+.game-san .brand h1 { text-transform: uppercase; letter-spacing: 0.06em; }
+.game-san .brand h1 .dot { color: var(--accent); }
+
+.game-san .section-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f4efe2;
+  margin: 0 0 10px 2px;
+}
+
+.game-san .scoreboard.full .chip-add { display: none; }
+.game-root.game-san .chip-add { color: #f4efe2; border-color: #f4efe2; opacity: 0.85; }
+
+.game-san .winner-block { margin-bottom: 16px; }
+.game-san .winner-block h2 { margin: 0 0 8px 2px; font-size: 1rem; overflow-wrap: anywhere; }
+.game-san .winner-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.game-san .winner-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 4px 10px;
+  border: none;
+  border-radius: 14px;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.2);
+  font-family: inherit;
+  cursor: pointer;
+}
+.game-san .winner-btn:active { transform: scale(0.95); }
+.game-san .winner-btn.propagande { background: #e9b33c; color: #232d3a; }
+.game-san .winner-btn.corruption { background: #4a9bd1; color: #10202e; }
+.game-san .winner-btn.hacking { background: #c2362f; color: #fff; }
+.game-san .v-icon { font-size: 1.5rem; }
+.game-san .v-label { font-size: 0.78rem; font-weight: 700; }
+.game-san .v-count { font-family: 'Russo One', sans-serif; font-size: 1.2rem; }
+
+.game-san .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 24, 31, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 60;
+}
+.game-san .modal-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 10px 30px var(--shadow);
+}
+.game-san .modal-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0 0 10px;
+}
+.game-san .modal-message {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin: 0 0 18px;
+  text-align: left;
+}
+.game-san .modal-ok {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.game-san .hidden { display: none !important; }
