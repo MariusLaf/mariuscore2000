@@ -9,6 +9,13 @@ const appName = isBeta ? 'MariuScore Bêta' : 'MariuScore2000';
 export default defineConfig({
   base: './',
   plugins: [
+    // iOS nomme l'icône d'après cette balise, pas d'après le manifeste.
+    {
+      name: 'beta-ios-title',
+      transformIndexHtml: (html) => isBeta
+        ? html.replace('apple-mobile-web-app-title" content="MariuScore2000"', 'apple-mobile-web-app-title" content="Mariu Bêta"')
+        : html
+    },
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icons/icon-192.png', 'icons/icon-512.png'],

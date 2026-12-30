@@ -111,5 +111,14 @@ export function renderHome(root, games, onSelect) {
   statsLink.addEventListener('click', openStats);
   wrap.appendChild(statsLink);
 
+  // Depuis la bêta seulement : retour à la version normale, un niveau plus haut.
+  if (IS_BETA) {
+    const mainLink = document.createElement('a');
+    mainLink.className = 'stats-link';
+    mainLink.href = '../';
+    mainLink.textContent = '↩ Version normale';
+    wrap.appendChild(mainLink);
+  }
+
   root.appendChild(wrap);
 }

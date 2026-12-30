@@ -218,6 +218,8 @@ body {
 /* ---- Statistiques ---- */
 .stats-link {
   display: block;
+  width: fit-content;
+  text-decoration: none;
   margin: 24px auto 0;
   padding: 8px 14px;
   background: none;
@@ -227,6 +229,7 @@ body {
   font-size: 0.9rem;
   cursor: pointer;
 }
+a.stats-link { margin-top: 4px; }
 .stats-filter {
   width: 100%;
   margin-bottom: 10px;
